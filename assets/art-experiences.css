@@ -8,6 +8,18 @@
 
 
 
+/* Desktop layout adapts from compact laptops to wide monitors. */
+.art-back{top:clamp(72px,12vh,132px);right:clamp(54px,6.2vw,124px);width:clamp(86px,7vw,136px);height:clamp(46px,6vh,74px)}
+.characters-stage{top:calc(10.3% - clamp(10px,.75vw,18px))}
+.dreams-stage{left:9.6%;top:calc(10.3% - clamp(10px,.75vw,18px));width:81.8%}
+.art-top-characters{right:clamp(54px,6.6vw,132px);width:clamp(120px,13vw,250px);height:clamp(46px,6vh,74px)}
+@media (min-width:900px) and (max-width:1439px){
+ .art-tabs-overlay button{font-size:clamp(13px,1.35vw,22px)}
+}
+@media (min-width:1440px){
+ .art-tabs-overlay button{font-size:clamp(18px,1.5vw,30px)}
+}
+
 .character-art-hotspot{position:absolute;z-index:9;display:none;border:0;background:transparent;cursor:zoom-in}.character-art-hotspot.shown{display:block}.art-slot-1{left:1%;top:1%;width:44%;height:19%}.art-slot-2{left:55%;top:1%;width:44%;height:19%}.art-slot-3{left:1%;top:22%;width:39%;height:38%}.art-slot-4{left:54%;top:22%;width:45%;height:38%}.art-slot-5{left:1%;top:63%;width:39%;height:35%}.art-slot-6{left:54%;top:63%;width:28%;height:35%}.character-lightbox{border:0;padding:0;background:transparent;max-width:92vw;max-height:92vh}.character-lightbox::backdrop{background:rgba(0,0,0,.88)}.character-lightbox img{display:block;max-width:90vw;max-height:88vh;width:auto;height:auto}.character-lightbox button{position:fixed;top:2vh;right:2vw;width:44px;height:44px;border:0;border-radius:50%;background:#55ddd7;font:30px/1 Arial;cursor:pointer}
 
 
