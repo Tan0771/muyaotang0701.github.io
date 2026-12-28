@@ -8,6 +8,16 @@ const projects=[
  ['strings-speak','Strings Speak','Web design, database development','#d73d1e',.618,.48,.325,.956]
 ];
 const $=id=>document.getElementById(id),main=document.querySelector('main');
+function deferImages(root){
+ const images=[...root.querySelectorAll('img[data-src]')];
+ if(!images.length)return;
+ const load=image=>{image.src=image.dataset.src;image.removeAttribute('data-src');image.decoding='async'};
+ if(!('IntersectionObserver' in window)){images.forEach(load);return}
+ const observer=new IntersectionObserver((entries,obs)=>entries.forEach(entry=>{
+  if(entry.isIntersecting){load(entry.target);obs.unobserve(entry.target)}
+ }),{rootMargin:'500px 0px'});
+ images.forEach(image=>observer.observe(image));
+}
 const mod=x=>(x%6+6)%6, reduced=matchMedia('(prefers-reduced-motion:reduce)');
 let index=projects.findIndex(p=>p[0]===location.hash.slice(1).split("/")[0]);
 if(index<0)index=0;
@@ -101,9 +111,9 @@ function renderCantonese(){
        <image href="assets/cantonese-1.png" width="800" height="400" clip-path="url(#city-area)"/>
      </svg>
    </section>
-   <img loading="lazy" width="4800" height="2400" src="assets/cantonese-2.png" alt="Interview research, literature review and narrative design">
-   <img loading="lazy" width="4800" height="2400" src="assets/cantonese-3.png" alt="Visual development, typography and interior page design">
-   <img loading="lazy" width="4800" height="2400" src="assets/cantonese-4.png" alt="Book dimensions, binding, cover and interior pages">
+   <img loading="lazy" width="4800" height="2400" data-src="assets/cantonese-2.png" alt="Interview research, literature review and narrative design">
+   <img loading="lazy" width="4800" height="2400" data-src="assets/cantonese-3.png" alt="Visual development, typography and interior page design">
+   <img loading="lazy" width="4800" height="2400" data-src="assets/cantonese-4.png" alt="Book dimensions, binding, cover and interior pages">
    <footer class="cantonese-end"><button aria-label="Back to Top"></button></footer>`;
  const intro=pages.querySelector('.project-intro');
  intro.querySelector('.project-model').append(frame);
@@ -144,7 +154,7 @@ function renderCourses(){
        <text x="362" y="59.5" text-anchor="middle" fill="#30210e" style="font:italic 800 7.8px Gilroy,Arial,sans-serif">public</text>
      </svg>
    </section>
-   ${['Game concept and character design','Game mechanics and scoring','Scene design and colour palettes','Interface and item design'].map((alt,i)=>`<img loading="lazy" src="assets/courses-${i+2}.png" width="4800" height="2400" alt="${alt}">`).join('')}
+   ${['Game concept and character design','Game mechanics and scoring','Scene design and colour palettes','Interface and item design'].map((alt,i)=>`<img loading="lazy" data-src="assets/courses-${i+2}.png" width="4800" height="2400" alt="${alt}">`).join('')}
    <footer class="courses-end" aria-label="UI display, game screens and final prototype"><button aria-label="Back to Top"></button></footer>`;
  addDemo(pages,'courses','Between Courses',pages.querySelector('.courses-study'));
  const intro=pages.querySelector('.project-intro');
@@ -254,7 +264,7 @@ function renderStrings(){
  <div class="strings-sub" role="img" aria-label="A Semiotic Approach to the Visual Translation and Digital Reconstruction of Quanzhou String Puppetry"></div>
  <p>Strings Speak is a digital heritage design project exploring Quanzhou string puppetry. Through a literature review, fieldwork, and in-depth interviews, it examines the visual symbols found in character designs, costume patterns, props, and movements. Using a semiotic framework of semantics, syntactics, and pragmatics, the project aims to build a structured, interactive symbol database to support digital preservation, public engagement, and creative applications.</p>
  </section>
- ${boards.map(([h,alt],i)=>`<img src="assets/strings-${i+1}.png" width="1896" height="${h}" loading="${i?'lazy':'eager'}" alt="${alt}">`).join('')}
+ ${boards.map(([h,alt],i)=>`<img data-src="assets/strings-${i+1}.png" width="1896" height="${h}" loading="${i?'lazy':'eager'}" alt="${alt}">`).join('')}
  <footer class="strings-end"><button aria-label="Back to Top"></button></footer>`;
  addDemo(pages,'quanzhou','Strings Speak');
  const intro=pages.querySelector('.project-intro');
@@ -280,7 +290,7 @@ function renderLullabie(){
  <div class="lull-tags"><span>Infant Sleep Assistance</span><span>Sound Comfort</span><span>Establishing sleep habits</span></div>
  <p><strong>Lullabie</strong> is a sound companion and sleep-support app for families with children aged 0–3. It combines context-based sound recommendations with tools to observe a baby’s responses, record each experience, and track changes over time. This helps parents find suitable sounds and develop a personalized approach to supporting their baby's sleep.</p>
  </section>
- ${boards.map(([w,h,alt],i)=>`<img src="assets/lull-${i+1}.png" width="${w}" height="${h}" style="--board:${w/15.96}%" loading="${i?'lazy':'eager'}" alt="${alt}">`).join('')}
+ ${boards.map(([w,h,alt],i)=>`<img data-src="assets/lull-${i+1}.png" width="${w}" height="${h}" style="--board:${w/15.96}%" loading="${i?'lazy':'eager'}" alt="${alt}">`).join('')}
  <footer class="lull-end" aria-label="Integrated communications campaign and promotional mock-ups"><button aria-label="Back to Top"></button></footer>`;
  addDemo(pages,'lullabie','Lullabie');
  const intro=pages.querySelector('.project-intro');
@@ -306,7 +316,7 @@ function renderSight(){
      <h2>A two-player cooperative game that lets the public experience the daily challenges faced by visually impaired people.</h2>
      <p>We designed a two-player cooperative role-playing game to address public misunderstanding of people with visual impairments. Players use their different strengths to overcome challenges together. The project highlights the often-overlooked abilities of visually impaired people, promotes mutual understanding, and supports a more inclusive society.</p>
    </section>
-   ${boards.map(([w,h,alt],i)=>`<img src="assets/sight-${i+1}.png" width="${w}" height="${h}" loading="${i?'lazy':'eager'}" alt="${alt}">`).join('')}
+   ${boards.map(([w,h,alt],i)=>`<img data-src="assets/sight-${i+1}.png" width="${w}" height="${h}" loading="${i?'lazy':'eager'}" alt="${alt}">`).join('')}
    <footer class="sight-end" aria-label="UI display and ending screens"><button aria-label="Back to Top"></button></footer>`;
  const intro=pages.querySelector('.project-intro');
  intro.querySelector('.project-model').append(frame);
@@ -336,6 +346,7 @@ function renderPages(){
  }
  if(index>=1){
    [renderCantonese,renderCourses,renderSight,renderLullabie,renderStrings][index-1]();
+    deferImages($('pages'));
    scaleProjectModel();
    return;
  }
@@ -355,7 +366,7 @@ function renderPages(){
      const sheet=new Image(1596,heights[position]);
      sheet.alt=description;
      sheet.loading=position?'lazy':'eager';
-     sheet.src=position<4?'assets/bell-original-'+(position+1)+'.jpg':'assets/bell-'+(position+1)+'.png';
+      sheet.dataset.src=position<4?'assets/bell-original-'+(position+1)+'.jpg':'assets/bell-'+(position+1)+'.png';
      const spread=document.createElement('section');
      spread.className='bell-spread';
      spread.style.aspectRatio='1596 / '+heights[position];
@@ -370,6 +381,7 @@ function renderPages(){
    };
    intro.tabIndex=-1;
    $('pages').append(footer);
+    deferImages($('pages'));
    scaleProjectModel();
    return;
  }
