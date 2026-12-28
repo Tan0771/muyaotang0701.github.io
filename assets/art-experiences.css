@@ -1,0 +1,23 @@
+*{box-sizing:border-box}html,body{margin:0;background:#fff;overflow-y:auto}.art-page{position:relative;width:100%;min-height:100vh;background:#fff}.art-page::before{content:"";position:fixed;inset:0;border:.4vw solid #000;z-index:30;pointer-events:none}.art-reference{display:block;width:100%;height:auto;max-width:none}.art-back{position:fixed;z-index:20;top:12vh;right:6.2vw;width:7vw;height:6vh;background:transparent;cursor:pointer}.art-top{position:absolute;z-index:10;display:none;background:transparent}.art-top.shown{display:block}.art-top-creative{left:6.6%;top:96.2%;width:13%;height:2.2%}.art-page.dreams-mode .art-top-creative{top:calc(96.2% - 10px)}.art-top-characters{position:fixed;right:6.6vw;bottom:calc(5vh + 30px);left:auto;top:auto;width:13vw;height:6vh}.art-tabs-overlay{position:absolute;z-index:8;top:6.85%;left:6.55%;width:86.9%;height:1.75%;display:grid;grid-template-columns:repeat(3,1fr);border-radius:8px;overflow:hidden;background:#d4d4d4}.art-tabs-overlay .tab-active{position:absolute;z-index:0;left:0;top:0;width:33.3333%;height:100%;border-radius:8px;background:#55ddd7;transition:transform .48s cubic-bezier(.22,.61,.36,1)}.art-tabs-overlay button{position:relative;z-index:1;border:0;background:transparent;color:#000;font:clamp(16px,1.5vw,30px) "Another Typewriter","Courier New",monospace;cursor:pointer}.art-empty{display:none;position:absolute;z-index:7;left:0;right:0;top:10.3%;bottom:0;background:#fff}.art-empty.shown{display:block;top:9.5%}.characters-stage{display:none;position:absolute;z-index:7;left:9.6%;top:calc(10.3% - 0.75vw);width:81.8%;height:auto}.characters-stage.shown{display:block}.characters-reference{display:block;position:relative;left:0;top:0;width:100%;height:auto;z-index:7}
+
+.dreams-stage{display:none;position:absolute;z-index:7;left:175px;top:calc(10.3% - 10px);width:calc(100% - 350px);height:auto}.dreams-stage.shown{display:block}.dreams-reference{display:block;position:relative;left:0;top:0;width:100%;height:auto;z-index:7}
+
+
+
+
+
+
+
+.character-art-hotspot{position:absolute;z-index:9;display:none;border:0;background:transparent;cursor:zoom-in}.character-art-hotspot.shown{display:block}.art-slot-1{left:1%;top:1%;width:44%;height:19%}.art-slot-2{left:55%;top:1%;width:44%;height:19%}.art-slot-3{left:1%;top:22%;width:39%;height:38%}.art-slot-4{left:54%;top:22%;width:45%;height:38%}.art-slot-5{left:1%;top:63%;width:39%;height:35%}.art-slot-6{left:54%;top:63%;width:28%;height:35%}.character-lightbox{border:0;padding:0;background:transparent;max-width:92vw;max-height:92vh}.character-lightbox::backdrop{background:rgba(0,0,0,.88)}.character-lightbox img{display:block;max-width:90vw;max-height:88vh;width:auto;height:auto}.character-lightbox button{position:fixed;top:2vh;right:2vw;width:44px;height:44px;border:0;border-radius:50%;background:#55ddd7;font:30px/1 Arial;cursor:pointer}
+
+
+
+
+
+.character-lightbox img.character-image-bordered{border:2px solid #fff}
+.dream-art-hotspot{position:absolute;z-index:9;display:none;border:0;background:transparent;cursor:zoom-in}.dream-art-hotspot.shown{display:block}.dream-slot-1{left:1.5%;top:1%;width:45%;height:20.5%}.dream-slot-2{left:53.5%;top:1%;width:45%;height:20.5%}.dream-slot-3{left:1.5%;top:25.5%;width:45%;height:20%}.dream-slot-4{left:53.5%;top:25.5%;width:45%;height:20%}.dream-slot-5{left:1.5%;top:50.5%;width:45%;height:9.5%}.dream-slot-6{left:53.5%;top:50.5%;width:45%;height:9.5%}.dream-slot-7{left:1.5%;top:63.5%;width:45%;height:35.5%}
+.creative-art-hotspot{position:absolute;z-index:9;display:none;border:0;background:transparent;cursor:zoom-in}.creative-art-hotspot.shown{display:block}.creative-slot-1{left:12.8%;top:10.4%;width:74.7%;height:12.6%}.creative-slot-2{left:12.8%;top:25.6%;width:74.7%;height:12.5%}.creative-slot-3{left:12.8%;top:40.8%;width:74.7%;height:12.6%}.creative-slot-4{left:50.3%;top:56.5%;width:37.4%;height:39.6%}
+
+
+
+

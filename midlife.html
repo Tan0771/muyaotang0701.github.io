@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Midlife</title>
+  <link rel="stylesheet" href="assets/midlife.css">
+</head>
+<body>
+  <main class="midlife-page"><div class="midlife-scroll"><img src="assets/midlife-strip.png" alt="Midlife visual works"></div>
+    <img class="midlife-ui" src="assets/midlife-ui.png" alt="Midlife event interface">
+    <a class="midlife-back" href="internship.html" aria-label="Back to bookmarks"></a><a class="midlife-daily" href="oneway.html" aria-label="Daily Poster"></a><a class="midlife-festival" href="daily-poster.html" aria-label="The 11th One-Way Literature Festival"></a>
+    <a class="midlife-home" href="index.html" aria-label="Home"></a><button type="button" class="other-sizes-open" aria-label="Enlarge Other sizes"></button><button type="button" class="actual-effect-open" aria-label="Enlarge Actual effect"></button>
+  </main><dialog class="actual-effect-preview" aria-label="Actual effect"><img src="assets/actual-effect.png" alt="Actual effect"><button aria-label="Close preview">&times;</button></dialog><dialog class="other-sizes-preview" aria-label="Other sizes"><img src="assets/other-sizes.png" alt="Other sizes"><button aria-label="Close preview">&times;</button></dialog><script>const actualEffect=document.querySelector(".actual-effect-preview");document.querySelector(".actual-effect-open").addEventListener("click",()=>actualEffect.showModal());actualEffect.addEventListener("click",e=>{if(e.target===actualEffect||e.target.tagName==="IMG")actualEffect.close()});actualEffect.querySelector("button").addEventListener("click",()=>actualEffect.close());const otherSizes=document.querySelector(".other-sizes-preview");document.querySelector(".other-sizes-open").addEventListener("click",()=>otherSizes.showModal());otherSizes.addEventListener("click",e=>{if(e.target===otherSizes||e.target.tagName==="IMG")otherSizes.close()});otherSizes.querySelector("button").addEventListener("click",()=>otherSizes.close());</script>
+</body>
+</html>
+
+
+
+
+
+

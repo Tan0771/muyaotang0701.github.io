@@ -1,0 +1,14 @@
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#fff}.midlife-page{position:relative;width:100vw;height:100vh;overflow:hidden;background:#fff;border:.4vw solid #000}.midlife-scroll{position:absolute;z-index:1;left:28%;top:34.5%;width:72%;height:54%;padding-right:7vw;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;background:transparent;cursor:grab;touch-action:pan-x}.midlife-scroll::-webkit-scrollbar{display:none}.midlife-scroll:active{cursor:grabbing}.midlife-scroll img{display:block;height:100%;width:auto;max-width:none;user-select:none}.midlife-ui{position:absolute;z-index:2;inset:0;display:block;width:100%;height:100%;object-fit:contain;user-select:none;pointer-events:none;transform:translateY(0.7%) scale(1.015);transform-origin:center center}.midlife-back,.midlife-home,.midlife-daily,.midlife-festival{position:absolute;z-index:3;display:block;top:9.5%;height:5.2%;width:7.2%;background:transparent}.midlife-back{right:14.3%}.midlife-home{right:3.8%}.midlife-daily{left:6.5%;top:34%;width:12%;height:5%}.midlife-festival{left:6.5%;top:39%;width:19%;height:8%}
+
+
+
+
+
+
+
+
+
+.other-sizes-open{position:absolute;z-index:4;left:28%;top:84%;width:10%;height:5%;border:0;background:transparent;cursor:zoom-in;pointer-events:auto}.other-sizes-preview{margin:auto;padding:0;border:0;background:transparent;width:106vw;height:100vh;max-width:106vw;max-height:100vh;cursor:zoom-out}.other-sizes-preview::backdrop{background:rgba(0,0,0,.86)}.other-sizes-preview img{display:block;width:100%;height:100%;object-fit:contain}.other-sizes-preview button{position:fixed;right:2vw;top:2vh;border:0;border-radius:50%;width:42px;height:42px;background:#54ded6;color:#000;font:32px/1 Arial;cursor:pointer}
+
+.actual-effect-open{position:absolute;z-index:6;left:73%;top:83%;width:12%;height:8%;border:0;background:transparent;cursor:zoom-in;pointer-events:auto}.actual-effect-preview{margin:auto;padding:0;border:0;background:transparent;width:106vw;height:100vh;max-width:106vw;max-height:100vh;cursor:zoom-out}.actual-effect-preview::backdrop{background:rgba(0,0,0,.86)}.actual-effect-preview img{display:block;width:100%;height:100%;object-fit:contain}.actual-effect-preview button{position:fixed;right:2vw;top:2vh;border:0;border-radius:50%;width:42px;height:42px;background:#54ded6;color:#000;font:32px/1 Arial;cursor:pointer}
+

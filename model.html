@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>3D project</title>
+<style>*{box-sizing:border-box}body{margin:0;overflow:hidden}.stage,canvas{width:100vw;height:100vh}canvas{touch-action:none;cursor:grab}canvas:active{cursor:grabbing}button,.hint{display:none}</style></head>
+<body><div class="stage"><canvas tabindex="0" style="touch-action:pan-y pinch-zoom" aria-label="Drag to orbit, Home to reset"></canvas></div>
+<div class="controls"><button data-zoom="-1"></button><button data-zoom="1"></button><button id="reset"></button></div><p class="hint"></p>
+<script>
+// Let the surrounding document scroll over the model.
+addEventListener('wheel',e=>e.stopImmediatePropagation(),{capture:true,passive:true});
+function startOrbit(turn){
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ let phase=0,last=0,visible=false,resume=0,raf;
+ const held=new Set();
+ function tick(now){
+   if(!held.size && now>resume && last){
+     const next=phase+Math.min(100,now-last)*Math.PI/9000;
+     turn((next-phase)*.75);
+     phase=next;
+   }
+   last=now;
+   raf=requestAnimationFrame(tick);
+ }
+ function sync(){
+   cancelAnimationFrame(raf);last=0;
+   if(visible&&!document.hidden&&!motion.matches)raf=requestAnimationFrame(tick);
+ }
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(document.querySelector('canvas'));
+ motion.addEventListener('change',sync);
+ document.addEventListener('visibilitychange',sync);
+ addEventListener('pointerdown',e=>held.add(e.pointerId));
+ for(const type of ['pointerup','pointercancel','lostpointercapture','keydown']){
+   addEventListener(type,e=>{held.delete(e.pointerId);resume=performance.now()+1600});
+ }
+}
+const folder=['bellwether','cantonese','between-courses','sight-unseen','lullabie','strings-speak'][Number(location.search.slice(1))];
+function script(file,done){const el=document.createElement('script');el.onload=done;el.src=folder+'/'+file;document.body.append(el)}
+if(folder)script('mesh.js',()=>script('viewer.js',()=>{
+ if(document.querySelector('.live'))parent.postMessage('ready','*')
+}));
+addEventListener('keydown',e=>{if(e.key==='Escape')parent.postMessage('close','*')})
+</script></body></html>
+
+

@@ -1,0 +1,81 @@
+@font-face {
+  font-family: "Gilroy";
+  src: url("./Gilroy-SemiBold.otf") format("opentype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Gilroy";
+  src: url("./Gilroy-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FZMuHeiLiS";
+  src: url("./FZMuHeiLiS-Regular.ttf") format("truetype");
+  /* The bundled Chinese font spaces curved quotes as full-width punctuation. */
+  unicode-range: U+0000-2017, U+2020-10FFFF;
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Another Typewriter";
+  src: url("./AnotherTypewriter-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-note: "Another Typewriter", "Courier New", monospace;
+  --font-heading: "Gilroy", sans-serif;
+  --font-body: "FZMuHeiLiS", sans-serif;
+  --font-size-body: 17px;
+  --font-size-nav: 15px;
+}
+
+.about-page {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--font-size-body);
+  line-height: 1.7;
+  font-synthesis: none;
+}
+
+.about-page :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+.about-page h1 {
+  font-size: clamp(32px, 3vw, 38px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.about-page h2 {
+  font-size: clamp(22px, 2vw, 26px);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.about-page .section-nav, .annotation {
+  font-family: var(--font-note);
+  font-weight: 400;
+  font-size: var(--font-size-nav);
+  line-height: 1.4;
+}
+
+.about-page :is(button, input, textarea, select) {
+  font: inherit;
+}
+
+@media (max-width: 600px) {
+  .about-page { font-size: 16px; }
+}

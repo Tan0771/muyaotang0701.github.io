@@ -1,0 +1,132 @@
+* { box-sizing:border-box }
+body { margin:0; background:#fff; color:#000 }
+main {
+  --frame:clamp(4px,.4vw,1.5vh);
+  --stage:min(100vw,212vh);
+  --glow:#21DED7;
+  position:relative;
+  isolation:isolate;
+  height:100vh;
+  height:100dvh;
+  overflow:hidden;
+  user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+@supports (height:100dvh) {
+  main { --stage:min(100vw,212dvh) }
+}
+/* The frame and lettering are in screen coordinates, independent of the orbit. */
+main::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:3;
+  border:var(--frame) solid #000;
+  pointer-events:none;
+}
+.lettering,.still {
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:var(--stage);
+  height:auto;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+.lettering { z-index:0; transform:translate(-50.5184%,-49.7884%) }
+.foreground { z-index:1 }
+canvas {
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  opacity:0;
+  cursor:grab;
+  outline:none;
+  touch-action:none;
+}
+[data-live] canvas { opacity:1 }
+[data-live] .still { display:none }
+canvas.over { cursor:pointer }
+canvas.held { cursor:grabbing }
+button,a {
+  margin:0;
+  padding:0;
+  border:none;
+  appearance:none;
+  background:transparent;
+  color:inherit;
+  font:inherit;
+  text-decoration:none;
+  cursor:pointer;
+  white-space:nowrap;
+}
+nav {
+  position:absolute;
+  z-index:2;
+  left:0;
+  right:0;
+  top:max(calc(var(--frame) + .07em),env(safe-area-inset-top));
+  color:#5e5e5e;
+  font:400 max(15px,calc(var(--stage) * .01181))/1.2 var(--font-note);
+}
+nav > * {
+  position:absolute;
+  left:calc(50% + var(--x));
+  transform:translateX(-50%);
+  display:flex;
+  align-items:center;
+  flex-direction:column;
+  min-width:6.25em;
+  padding-bottom:.3em;
+}
+/* Each window samples one drawing from the original 10520 × 1776 image.
+   The small offsets preserve the hand-drawn alignment above the labels. */
+nav span {
+  display:block;
+  position:relative;
+  overflow:hidden;
+  width:3.5em;
+  height:3.37em;
+  pointer-events:none;
+  transition:filter .16s ease;
+}
+nav img { position:absolute; width:29.52em; left:var(--drawing); top:-.83em }
+[data-object="computer"] { --x:-11.667em; --drawing:-.61em }
+[data-object="portfolio"] { --x:-3.951em; --drawing:-8.32em }
+[data-object="internship_badge"] { --x:3.943em; --drawing:-16.22em }
+[data-object="practice_archive"] { --x:11.577em; --drawing:-23.85em }
+nav > :is([data-selected],:active) span {
+  filter:drop-shadow(0 .02em .04em var(--glow)) drop-shadow(0 .065em .085em var(--glow));
+}
+nav > :focus-visible { outline:none; text-decoration:underline; text-underline-offset:.2em }
+#reset {
+  position:absolute;
+  z-index:2;
+  left:4.2%;
+  top:94.1%;
+  transform:translateY(-50%);
+  font:400 max(17px,calc(var(--stage) * .0125))/1.35 var(--font-note);
+}
+#reset::after { content:""; position:absolute; inset:-.6em -.4em }
+#reset:focus-visible,canvas:focus-visible { outline:2px solid var(--glow) }
+canvas:focus-visible { outline-offset:calc(-2px - var(--frame)) }
+.entering { opacity:0; transition:opacity .22s .22s }
+@media (max-aspect-ratio:1/1) {
+  .still { width:calc(var(--stage) * 1.85) }
+  nav { top:max(3.5%,env(safe-area-inset-top)); font-size:clamp(14px,2.8vw,18px) }
+  #reset { left:6%; top:92% }
+}
+@media (max-width:570px) {
+  nav { display:grid; grid-template-columns:21fr 26fr 24fr 29fr; padding:0 1.75%; font-size:clamp(12px,3.56vw,16px) }
+  nav > * { position:static; min-width:0; transform:none; text-align:center; white-space:normal }
+  nav span { flex:none }
+}
+@media (max-height:480px) and (orientation:landscape) {
+  nav { font-size:clamp(11px,3.4vh,14px) }
+  #reset { top:91%; font-size:14px }
+}
+@media (prefers-reduced-motion:reduce) {
+  nav span,.entering { transition:none }
+}

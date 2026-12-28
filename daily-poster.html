@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Daily Poster</title>
+  <link rel="stylesheet" href="assets/daily-poster.css">
+</head>
+<body>
+  <main class="daily-page">
+    <div class="daily-card-mask"></div>
+    <div class="daily-scroll">
+      <div class="daily-strip">
+        <img src="assets/frame79.png" alt="Literature Festival works">
+        <button class="acrylic-open" aria-label="Enlarge Acrylic installation" aria-haspopup="dialog"></button><button class="keyvisual-open" aria-label="Enlarge Key Visual" aria-haspopup="dialog"></button><button class="invitation-open" aria-label="Enlarge Invitation letter" aria-haspopup="dialog"></button><button class="decorative-open" aria-label="Enlarge Decorative sign" aria-haspopup="dialog"></button><button class="flooring-open" aria-label="Enlarge Flooring decoration" aria-haspopup="dialog"></button><button class="flooring2-open" aria-label="Enlarge Flooring decoration detail" aria-haspopup="dialog"></button>
+      </div>
+    </div>
+    <div class="actual-effect-text">Click to<br>view the actual effect</div><a class="daily-title-return" href="oneway.html" aria-label="Return to previous page"></a><a class="midlife-open" href="midlife.html" aria-label="Open Event Midlife"></a>
+    <a class="daily-back" href="internship.html" aria-label="Back"></a>
+    <a class="daily-home" href="index.html" aria-label="Home"></a>
+  </main>
+  <dialog class="keyvisual-preview" aria-label="Key Visual"><img src="assets/key-visual.png" alt="Key Visual"><button aria-label="Close preview">&times;</button></dialog><dialog class="invitation-preview" aria-label="Invitation letter"><img src="assets/invitation-letter.png" alt="Invitation letter"><button aria-label="Close preview">&times;</button></dialog><dialog class="flooring2-preview" aria-label="Flooring decoration detail"><img src="assets/flooring-decoration-2.png" alt="Flooring decoration detail"><button aria-label="Close preview">&times;</button></dialog><dialog class="flooring-preview" aria-label="Flooring decoration"><img src="assets/flooring-decoration.png" alt="Flooring decoration"><button aria-label="Close preview">&times;</button></dialog><dialog class="decorative-preview" aria-label="Decorative sign"><img src="assets/decorative-sign.png" alt="Decorative sign"><button aria-label="Close preview">&times;</button></dialog><dialog class="acrylic-preview" aria-label="Acrylic installation">
+    <img src="assets/acrylic-installation.png" alt="Acrylic installation at the One-Way Literature Festival">
+    <button aria-label="Close preview">&times;</button>
+  </dialog>
+  <script>
+    const area = document.querySelector('.daily-scroll');
+    const preview = document.querySelector('.acrylic-preview');
+    let drag = null;
+    let moved = false;
+    area.addEventListener('pointerdown', e => {
+      if (!e.isPrimary || e.button !== 0) return;
+      moved = false;
+      drag = {id: e.pointerId, x: e.clientX, y: e.clientY, left: area.scrollLeft};
+      e.target.setPointerCapture(e.pointerId);
+    });
+    area.addEventListener('pointermove', e => {
+      if (drag?.id !== e.pointerId) return;
+      const dx = e.clientX - drag.x;
+      if (Math.hypot(dx, e.clientY - drag.y) > 5) moved = true;
+      if (moved && e.pointerType !== 'touch') area.scrollLeft = drag.left - dx;
+    });
+    area.addEventListener('lostpointercapture', e => {
+      if (drag?.id === e.pointerId) drag = null;
+    });
+    document.querySelector('.keyvisual-open').addEventListener('click', e => { if (!moved || e.detail === 0) document.querySelector('.keyvisual-preview').showModal(); }); document.querySelector('.keyvisual-preview').addEventListener('click', () => document.querySelector('.keyvisual-preview').close()); document.querySelector('.invitation-open').addEventListener('click', e => { if (!moved || e.detail === 0) document.querySelector('.invitation-preview').showModal(); }); document.querySelector('.invitation-preview').addEventListener('click', () => document.querySelector('.invitation-preview').close()); document.querySelector('.flooring2-open').addEventListener('click', e => { if (!moved || e.detail === 0) document.querySelector('.flooring2-preview').showModal(); }); document.querySelector('.flooring2-preview').addEventListener('click', () => document.querySelector('.flooring2-preview').close()); document.querySelector('.flooring-open').addEventListener('click', e => { if (!moved || e.detail === 0) document.querySelector('.flooring-preview').showModal(); }); document.querySelector('.flooring-preview').addEventListener('click', () => document.querySelector('.flooring-preview').close()); document.querySelector('.decorative-open').addEventListener('click', e => { if (!moved || e.detail === 0) document.querySelector('.decorative-preview').showModal(); }); document.querySelector('.decorative-preview').addEventListener('click', () => document.querySelector('.decorative-preview').close()); document.querySelector('.acrylic-open').addEventListener('click', e => {
+      if (!moved || e.detail === 0) preview.showModal();
+    });
+    preview.addEventListener('click', () => preview.close());
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Other works</title><link rel="stylesheet" href="assets/art-experiences.css"></head>
+<body>
+  <main id="top" class="art-page"><img class="art-reference" src="assets/frame-51205-web.jpg" alt="Other works"><div class="art-tabs-overlay"><span class="tab-active"></span><button data-tab="0">A Creative Adaptation</button><button data-tab="1">Characters</button><button data-tab="2">Dreams</button></div><div class="art-empty" aria-hidden="true"></div><button type="button" class="creative-art-hotspot creative-slot-1 shown" aria-label="Open creative image 1"></button><button type="button" class="creative-art-hotspot creative-slot-2 shown" aria-label="Open creative image 2"></button><button type="button" class="creative-art-hotspot creative-slot-3 shown" aria-label="Open creative image 3"></button><button type="button" class="creative-art-hotspot creative-slot-4 shown" aria-label="Open creative image 4"></button><div class="characters-stage"><img class="characters-reference" src="assets/frame-51210.png" alt="Characters"><button type="button" class="character-art-hotspot art-slot-1" aria-label="Open character image 1"></button><button type="button" class="character-art-hotspot art-slot-2" aria-label="Open character image 2"></button><button type="button" class="character-art-hotspot art-slot-3" aria-label="Open character image 3"></button><button type="button" class="character-art-hotspot art-slot-4" aria-label="Open character image 4"></button><button type="button" class="character-art-hotspot art-slot-5" aria-label="Open character image 5"></button><button type="button" class="character-art-hotspot art-slot-6" aria-label="Open character image 6"></button></div><div class="dreams-stage"><img class="dreams-reference" src="assets/frame-51211.png" alt="Dreams"><button type="button" class="dream-art-hotspot dream-slot-1" aria-label="Open dream image 1"></button><button type="button" class="dream-art-hotspot dream-slot-2" aria-label="Open dream image 2"></button><button type="button" class="dream-art-hotspot dream-slot-3" aria-label="Open dream image 3"></button><button type="button" class="dream-art-hotspot dream-slot-4" aria-label="Open dream image 4"></button><button type="button" class="dream-art-hotspot dream-slot-5" aria-label="Open dream image 5"></button><button type="button" class="dream-art-hotspot dream-slot-6" aria-label="Open dream image 6"></button><button type="button" class="dream-art-hotspot dream-slot-7" aria-label="Open dream image 7"></button></div><a class="art-back" href="./index.html" aria-label="Back to home"></a><a class="art-top art-top-creative shown" href="#top" aria-label="Back to Top"></a><a class="art-top art-top-characters" href="#top" aria-label="Back to Top"></a></main>
+<script>document.querySelectorAll(".art-top").forEach(link=>link.addEventListener("click",e=>{e.preventDefault();window.scrollTo({top:0,left:0,behavior:"smooth"});}));</script>
+<script>const tabs=document.querySelectorAll(".art-tabs-overlay button"),active=document.querySelector(".tab-active"),empty=document.querySelector(".art-empty");tabs.forEach((tab,i)=>tab.addEventListener("click",()=>{active.style.transform=`translateX(${i*100}%)`;empty.classList.toggle("shown",i!==0);document.querySelector(".characters-stage").classList.toggle("shown",i===1);document.querySelector(".dreams-stage").classList.toggle("shown",i===2);document.querySelectorAll(".dream-art-hotspot").forEach(h=>h.classList.toggle("shown",i===2));document.querySelectorAll(".creative-art-hotspot").forEach(h=>h.classList.toggle("shown",i===0));document.querySelector(".art-page").classList.toggle("characters-mode",i===1);document.querySelector(".art-page").classList.toggle("dreams-mode",i===2);document.querySelector(".art-top-creative").classList.toggle("shown",i!==1);document.querySelector(".art-top-characters").classList.toggle("shown",i!==0);document.querySelectorAll(".character-art-hotspot").forEach(h=>h.classList.toggle("shown",i===1));tabs.forEach((t,n)=>t.setAttribute("aria-selected",n===i));}));</script>
+<dialog class="character-lightbox"><img src="assets/character-detail.jpg" alt="Character image"><button type="button" aria-label="Close">×</button></dialog><script>const detail=document.querySelector(".character-lightbox"),hotspots=document.querySelectorAll(".character-art-hotspot,.dream-art-hotspot,.creative-art-hotspot"),creativeSources={"creative-slot-1":"assets/creative-1.png","creative-slot-2":"assets/creative-2.png","creative-slot-3":"assets/creative-3.png","creative-slot-4":"assets/creative-4.png"},characterSources={"art-slot-1":"assets/character-1.png","art-slot-2":"assets/character-2.jpg","art-slot-3":"assets/character-3.png","art-slot-4":"assets/character-4.png","art-slot-5":"assets/character-5.png","art-slot-6":"assets/character-6.png"},dreamSources={"dream-slot-1":"assets/dream-1.png","dream-slot-2":"assets/dream-snow.png","dream-slot-3":"assets/dream-2.png","dream-slot-4":"assets/dream-4.png","dream-slot-5":"assets/dream-5.png","dream-slot-6":"assets/dream-6.png","dream-slot-7":"assets/dream-7.png"};hotspots.forEach(h=>h.addEventListener("click",()=>{const key=[...h.classList].find(c=>c.startsWith("art-slot-")||c.startsWith("dream-slot-")||c.startsWith("creative-slot-"));detail.querySelector("img").src=characterSources[key]||dreamSources[key]||creativeSources[key]||"assets/frame-51205-web.jpg";detail.querySelector("img").classList.toggle("character-image-bordered",key==="art-slot-3");detail.showModal()}));detail.addEventListener("click",e=>{if(e.target===detail||e.target.tagName==="IMG")detail.close()});detail.querySelector("button").addEventListener("click",()=>detail.close());</script>
+<script>const dreamsPage=document.querySelector(".art-page"),dreamsStage=document.querySelector(".dreams-stage");function clampDreamsScroll(){if(!dreamsPage.classList.contains("dreams-mode"))return;const stageBottom=dreamsStage.getBoundingClientRect().bottom+window.scrollY;const maxScroll=Math.max(0,stageBottom-(window.innerHeight-100));if(window.scrollY>maxScroll)window.scrollTo(0,maxScroll)}window.addEventListener("scroll",clampDreamsScroll,{passive:true});window.addEventListener("resize",clampDreamsScroll);</script></body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
