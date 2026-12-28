@@ -17,3 +17,5 @@
 
 
 
+
+.daily-page>.scroll-control{top:61%;z-index:5}.daily-page>.scroll-left{left:24.5%}.daily-page>.scroll-right{right:2.5%}.scroll-control{position:absolute;display:flex;align-items:center;justify-content:center;width:clamp(38px,3.3vw,64px);height:clamp(38px,3.3vw,64px);border:0;border-radius:50%;background:rgba(80,215,211,.94);color:#000;font:700 clamp(23px,2vw,38px)/1 Arial,sans-serif;box-shadow:0 .25em .7em rgba(0,0,0,.18);cursor:pointer;transition:transform .18s ease,background .18s ease}.scroll-control:hover{background:#72ebe5;transform:scale(1.08)}.scroll-control:focus-visible{outline:.2em solid #000;outline-offset:.15em}

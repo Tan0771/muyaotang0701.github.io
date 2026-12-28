@@ -9,12 +9,12 @@
 <body>
   <main class="daily-page">
     <div class="daily-card-mask"></div>
-    <div class="daily-scroll">
+    <div class="daily-scroll" tabindex="0" role="region" aria-label="Daily Poster works. Use the arrow buttons or left and right keys to scroll.">
       <div class="daily-strip">
         <img src="assets/frame79.png" alt="Literature Festival works">
         <button class="acrylic-open" aria-label="Enlarge Acrylic installation" aria-haspopup="dialog"></button><button class="keyvisual-open" aria-label="Enlarge Key Visual" aria-haspopup="dialog"></button><button class="invitation-open" aria-label="Enlarge Invitation letter" aria-haspopup="dialog"></button><button class="decorative-open" aria-label="Enlarge Decorative sign" aria-haspopup="dialog"></button><button class="flooring-open" aria-label="Enlarge Flooring decoration" aria-haspopup="dialog"></button><button class="flooring2-open" aria-label="Enlarge Flooring decoration detail" aria-haspopup="dialog"></button>
       </div>
-    </div>
+    </div><button class="scroll-control scroll-left" type="button" aria-label="Scroll works left">&#8592;</button><button class="scroll-control scroll-right" type="button" aria-label="Scroll works right">&#8594;</button>
     <div class="actual-effect-text">Click to<br>view the actual effect</div><a class="daily-title-return" href="oneway.html" aria-label="Return to previous page"></a><a class="midlife-open" href="midlife.html" aria-label="Open Event Midlife"></a>
     <a class="daily-back" href="internship.html" aria-label="Back"></a>
     <a class="daily-home" href="index.html" aria-label="Home"></a>
@@ -25,6 +25,10 @@
   </dialog>
   <script>
     const area = document.querySelector('.daily-scroll');
+    const scrollWorks = direction => area.scrollBy({ left: direction * area.clientWidth * .72, behavior: 'smooth' });
+    document.querySelector('.scroll-left').addEventListener('click', () => scrollWorks(-1));
+    document.querySelector('.scroll-right').addEventListener('click', () => scrollWorks(1));
+    area.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); scrollWorks(e.key === 'ArrowRight' ? 1 : -1); } });
     const preview = document.querySelector('.acrylic-preview');
     let drag = null;
     let moved = false;
