@@ -1,3 +1,4 @@
+const page=document.querySelector('.page');
 const draggableBookmarks=document.querySelectorAll('.bookmark-group');
 for(const draggableBookmark of draggableBookmarks){
   let dragState=null;
@@ -43,7 +44,7 @@ for(const draggableBookmark of draggableBookmarks){
     draggableBookmark.style.setProperty('--stretch',`${Math.max(0,dy*.35)}px`);
     applyTransform(x,y,angle);
   });
-  const release=(event)=>{if(!dragState)return;const dragDistanceY=event.clientY-dragState.startY;const shouldOpenFirstProject=draggableBookmark.classList.contains('group-1')&&dragDistanceY>Math.max(120,window.innerHeight*.12);const shouldOpenSecondProject=draggableBookmark.classList.contains('group-2')&&dragDistanceY>Math.max(120,window.innerHeight*.12);dragState=null;try{draggableBookmark.releasePointerCapture(event.pointerId)}catch{}if(shouldOpenFirstProject){window.location.href='bowie.html';return}if(shouldOpenSecondProject){window.location.href='oneway.html';return}springBack()};
+  const release=(event)=>{if(!dragState)return;const dragDistanceY=event.clientY-dragState.startY;const shouldOpenFirstProject=draggableBookmark.classList.contains('group-1')&&dragDistanceY>Math.max(90,page.clientHeight*.12);const shouldOpenSecondProject=draggableBookmark.classList.contains('group-2')&&dragDistanceY>Math.max(90,page.clientHeight*.12);dragState=null;try{draggableBookmark.releasePointerCapture(event.pointerId)}catch{}if(shouldOpenFirstProject){window.location.href='bowie.html';return}if(shouldOpenSecondProject){window.location.href='oneway.html';return}springBack()};
   draggableBookmark.addEventListener('pointerup',release);
   draggableBookmark.addEventListener('pointercancel',release);
 }

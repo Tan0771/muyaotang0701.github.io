@@ -25,3 +25,13 @@
  .group-2{width:20.2%}
  .group-3{width:18.2%}
 }
+
+/* Responsive 16:9 stage. The artwork keeps its designed proportions on wide, tall and 4:3 desktop screens. */
+html,body{display:flex;align-items:center;justify-content:center}
+.page{width:min(100vw,177.7778vh);height:min(100vh,56.25vw);min-height:0;margin:0;aspect-ratio:16/9}
+.bookmark-group img{top:calc(100% - clamp(6px,.8vw,15px) + var(--stretch,0px))}
+.group-2 img,.group-3 img{top:calc(100% - clamp(7px,1.25vw,20px) + var(--stretch,0px))}
+.group-2 img{top:calc(100% - clamp(8px,1.7vw,25px) + var(--stretch,0px))}
+.elastic-line{width:clamp(2px,.16vw,4px)}
+.elastic-line::after{width:clamp(12px,.85vw,18px);height:clamp(12px,.85vw,18px)}
+@media (max-aspect-ratio:16/9){.back-hit{font-size:clamp(14px,1.32vw,24px)}}
