@@ -165,6 +165,11 @@ function renderCourses(){
  };
 }
 function addDemo(pages,name,title,research){
+ const youtubeIds={courses:'lrT_agIkE9s',lullabie:'33KkOMwbHds',quanzhou:'1qgtTZW66FE'};
+ const youtubeId=youtubeIds[name];
+ const mediaMarkup=youtubeId
+   ? `<iframe class="demo-iframe" data-src="https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1" src="about:blank" title="${title} demo video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`
+   : `<video playsinline preload="none" poster="assets/${name}-first.png" src="assets/${name}.mp4" aria-label="${title}"></video>`;
  if(!research){
  const sheet=pages.querySelector('img');
  research=document.createElement('section');
@@ -181,7 +186,7 @@ function addDemo(pages,name,title,research){
      </div>
    </div>
    <dialog class="demo-lightbox" aria-label="${title} demo video">
-     <div class="demo-stage"><video playsinline preload="none" poster="assets/${name}-first.png" src="assets/${name}.mp4" aria-label="${title}"></video>
+     <div class="demo-stage">${mediaMarkup}
      <button class="demo-close" aria-label="Close video">×</button>
      <div class="demo-controls">
        <button class="demo-toggle" aria-label="Pause">Ⅱ</button>
@@ -192,8 +197,17 @@ function addDemo(pages,name,title,research){
      </div>
      </div>
    </dialog>`);
- const modal=research.querySelector('dialog'), video=modal.querySelector('video');
- const opener=research.querySelector('.demo-open'),toggle=modal.querySelector('.demo-toggle');
+ const modal=research.querySelector('dialog');
+ const opener=research.querySelector('.demo-open');
+ const iframe=modal.querySelector('.demo-iframe');
+ if(iframe){
+   modal.classList.add('demo-youtube');
+   opener.onclick=()=>{iframe.src=iframe.dataset.src;modal.showModal()};
+   modal.onclick=e=>{if(e.target===modal||e.target.closest('.demo-close'))modal.close()};
+   modal.onclose=()=>{iframe.src='about:blank';opener.focus({preventScroll:true})};
+   return;
+ }
+ const video=modal.querySelector('video'),toggle=modal.querySelector('.demo-toggle');
  const sound=modal.querySelector('.demo-sound'), seek=modal.querySelector('input');
  const stamp=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
  function updatePlayer(){

@@ -289,11 +289,13 @@ html:has(.demo-lightbox[open]){overflow:hidden}
 .demo-lightbox::backdrop{background:rgba(12,13,15,.75);backdrop-filter:grayscale(65%) brightness(.88)}
 .demo-lightbox[open]{display:grid;place-items:center}
 .demo-lightbox video{width:100%;background:black;box-shadow:0 12px 48px #0007;aspect-ratio:16/9;cursor:zoom-out;object-fit:contain}
+.demo-lightbox .demo-iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000;box-shadow:0 12px 48px #0007}
 .demo-close{position:absolute;bottom:100%;right:-10px;font:32px/44px Arial;width:44px}
 .demo-controls{position:absolute;top:100%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;width:min(94vw,max(100%,300px));font:14px/1.2 Arial,sans-serif;font-variant-numeric:tabular-nums}
 .demo-controls input{flex:1;min-width:0;accent-color:#65dce1;cursor:pointer}
 .demo-controls button{min-width:44px;height:44px}
 .demo-controls .demo-sound{min-width:54px}
+.demo-youtube .demo-controls{display:none}
 @media(prefers-reduced-motion:no-preference){.demo-lightbox[open] video{animation:strings-zoom .25s ease-out}@keyframes strings-zoom{from{transform:scale(.82);opacity:.4}}}
 @media(max-width:760px){
  .strings-media{position:static;width:auto;padding:5cqw 6cqw 3cqw;background:linear-gradient(#b74d22,#b94f24)}
@@ -312,6 +314,7 @@ html:has(.demo-lightbox[open]){overflow:hidden}
 .demo-full:hover{color:#63c0d4}
 .demo-stage:is(:fullscreen,.expanded){position:fixed;inset:0;width:100vw;height:100dvh;background:#000}
 .demo-stage:is(:fullscreen,.expanded) video{height:100%;animation:none}
+.demo-stage:is(:fullscreen,.expanded) .demo-iframe{height:100%;aspect-ratio:auto}
 .demo-stage:is(:fullscreen,.expanded) .demo-controls{top:auto;bottom:0;width:100%;padding:10px 3vw max(5px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#000c)}
 .demo-stage:is(:fullscreen,.expanded) .demo-close{bottom:auto;top:8px;right:12px;text-shadow:0 1px 5px #000}
 @media(max-width:540px){.demo-controls{gap:4px;font-size:12px;width:94vw}.demo-controls .demo-sound{min-width:46px}}
