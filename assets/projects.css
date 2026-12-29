@@ -289,7 +289,7 @@ html:has(.demo-lightbox[open]){overflow:hidden}
 .demo-lightbox::backdrop{background:rgba(12,13,15,.75);backdrop-filter:grayscale(65%) brightness(.88)}
 .demo-lightbox[open]{display:grid;place-items:center}
 .demo-lightbox video{width:100%;background:black;box-shadow:0 12px 48px #0007;aspect-ratio:16/9;cursor:zoom-out;object-fit:contain}
-.demo-lightbox .demo-iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000;box-shadow:0 12px 48px #0007}
+.demo-lightbox .demo-iframe{position:static;inset:auto;display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;background:#000;box-shadow:0 12px 48px #0007}
 .demo-close{position:absolute;bottom:100%;right:-10px;font:32px/44px Arial;width:44px}
 .demo-controls{position:absolute;top:100%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;width:min(94vw,max(100%,300px));font:14px/1.2 Arial,sans-serif;font-variant-numeric:tabular-nums}
 .demo-controls input{flex:1;min-width:0;accent-color:#65dce1;cursor:pointer}
@@ -359,5 +359,6 @@ html:has(.demo-lightbox[open]){overflow:hidden}
  .courses-saucer{top:-9cqw}
  .courses-sticks{left:3cqw;top:-9cqw}
 }
+
 
 
