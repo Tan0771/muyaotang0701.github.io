@@ -168,7 +168,7 @@ function addDemo(pages,name,title,research){
  const youtubeIds={courses:'lrT_agIkE9s',lullabie:'33KkOMwbHds',quanzhou:'1qgtTZW66FE'};
  const youtubeId=youtubeIds[name];
  const mediaMarkup=youtubeId
-   ? `<iframe class="demo-iframe" data-src="https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1" src="about:blank" title="${title} demo video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`
+   ? `<iframe class="demo-iframe" data-src="https://www.youtube.com/embed/${youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1" src="about:blank" title="${title} demo video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
    : `<video playsinline preload="none" poster="assets/${name}-first.png" src="assets/${name}.mp4" aria-label="${title}"></video>`;
  if(!research){
  const sheet=pages.querySelector('img');
@@ -202,7 +202,7 @@ function addDemo(pages,name,title,research){
  const iframe=modal.querySelector('.demo-iframe');
  if(iframe){
    modal.classList.add('demo-youtube');
-   opener.onclick=()=>{iframe.src=iframe.dataset.src;modal.showModal()};
+   opener.onclick=()=>{modal.showModal();iframe.src=iframe.dataset.src};
    modal.onclick=e=>{if(e.target===modal||e.target.closest('.demo-close'))modal.close()};
    modal.onclose=()=>{iframe.src='about:blank';opener.focus({preventScroll:true})};
    return;
@@ -509,6 +509,7 @@ main.addEventListener('touchend',e=>{
 });
 addEventListener('resize',paint);caption(index);paint();if(location.hash.endsWith("/view"))openModel(history.state?.model!==index);
 })();
+
 
 
 
