@@ -35,7 +35,7 @@ for(const draggableBookmark of draggableBookmarks){
     if(!dragState)return;
     const dx=event.clientX-dragState.startX;
     const dy=event.clientY-dragState.startY;
-    const x=dx*.35;
+    if(Math.hypot(dx,dy)>4)draggableBookmark.classList.add('has-dragged');const x=dx*.35;
     const y=dy*.35;
     const angle=dx*.025;
     draggableBookmark.dataset.x=String(x);
@@ -48,3 +48,4 @@ for(const draggableBookmark of draggableBookmarks){
   draggableBookmark.addEventListener('pointerup',release);
   draggableBookmark.addEventListener('pointercancel',release);
 }
+
